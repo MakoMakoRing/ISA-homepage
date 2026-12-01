@@ -1,0 +1,12 @@
+
+let sub='',page=1,list=[];const categories=Object.keys(CATS);const u=params();
+function initProduct(){let cat=$('#category'),m=$('#maker');cat.innerHTML='<option value="">전체 대분류</option>'+categories.map(x=>`<option>${esc(x)}</option>`).join('');m.innerHTML='<option value="">전체 제조사</option>'+MAKERS.map(x=>`<option>${esc(x)}</option>`).join('');if(u.has('maker'))m.value=u.get('maker');if(u.has('category'))cat.value=u.get('category');if(u.has('q'))$('#q').value=u.get('q');$('#catGrid').innerHTML=categories.map((x,i)=>`<button class="catItem" onclick="chooseCategory(${i})"><strong>${esc(x)}</strong><small>${DATA.filter(z=>z.category===x).length}개 등록 제품</small></button>`).join('');renderSubs();filter()}
+function renderSubs(){let cat=$('#category').value;let xs=cat?CATS[cat]:[...new Set(Object.values(CATS).flat())];window.currentSubs=xs;$('#subFilters').innerHTML=`<button class="chip ${sub?'':'active'}" onclick="selectSub('')">전체</button>`+xs.map((x,i)=>`<button class="chip ${sub===x?'active':''}" onclick="selectSub(currentSubs[${i}])">${esc(x)}</button>`).join('');document.querySelectorAll('.catItem').forEach((b,i)=>b.classList.toggle('active',categories[i]===cat))}
+function chooseCategory(i){$('#category').value=categories[i];onCategory();document.querySelector('.catalog').scrollIntoView({behavior:'smooth'})}
+function onCategory(){sub='';renderSubs();filter()}
+function selectSub(x){sub=x;renderSubs();filter()}
+function filter(){page=1;render()}
+function render(){let q=$('#q').value.trim().toLowerCase(),cat=$('#category').value,m=$('#maker').value;list=DATA.filter(x=>(!q||[x.name,x.maker,x.chemical,x.field,x.use,x.category,...x.sub].join(' ').toLowerCase().includes(q))&&(!cat||x.category===cat)&&(!m||x.maker===m)&&(!sub||x.sub.includes(sub)));let max=Math.max(1,Math.ceil(list.length/12));page=Math.min(max,Math.max(1,page));$('#resultCount').textContent=`검색 결과 ${list.length.toLocaleString()}개`;let items=list.slice((page-1)*12,page*12);$('#results').innerHTML=items.length?items.map(card).join(''):'<div class="empty" style="grid-column:1/-1">검색 조건에 맞는 제품이 없습니다.</div>';$('#pageNumber').textContent=page+' / '+max;$('#previous').disabled=page===1;$('#following').disabled=page===max}
+function move(d){page+=d;render();document.querySelector('.catalog').scrollIntoView({behavior:'smooth'})}
+function resetFilter(){$('#q').value='';$('#category').value='';$('#maker').value='';sub='';renderSubs();filter()}
+initProduct();
