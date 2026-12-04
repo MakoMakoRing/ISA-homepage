@@ -31,4 +31,4 @@
 .site-logo{width: 220px;height:auto;display: block;}
 body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .footer{background:#353535;color:#bdbdbd;padding:40px 0}.footer-inner{display:flex;align-items:flex-start;gap:55px}.footer-logo{width:300px;height:auto;flex-shrink:0}.footer-info{flex:1;font-size:14px;line-height:1.8}.footer-info p{margin:0 0 8px}.footer-info strong{color:#dedede}.footer-info .copyright{margin-top:25px}@media(max-width:768px){.footer-inner{flex-direction:column;gap:20px}.footer-logo{width:250px;max-width:100%}}
-.banner{background:#fff url("images/Homepage.png") no-repeat center center;background-size:cover;color:#111}.banner:after{display:none}.banner .eyebrow{color:#444}.banner h1{color:#111}.banner p{color:#333}.banner .stats strong{color:#111}.banner .stats span{color:#444}
+.banner{background:#fff url("images/Homepage.png") center center/cover no-repeat!important;color:#111!important}.banner::after{display:none!important}.banner .eyebrow{color:#333!important}.banner h1{color:#111!important}.banner p{color:#333!important}.banner .stats strong{color:#111!important}.banner .stats span{color:#444!important}
