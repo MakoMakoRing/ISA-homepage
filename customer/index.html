@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온라인 문의 | ISA상사</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="customer.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a href="../index.html" class="brand"><img src="../images/ISA Logo.png" alt="ISA상사 로고" class="site-logo"></a><button class="menu" onclick="toggleMenu()" aria-label="메뉴 펼치기">☰</button><nav class="navLinks"><a href="../index.html">HOME</a><a href="../company/index.html">회사소개</a><a href="../product/index.html">제품소개</a><a href="../manufacturers/index.html">제조사별 제품</a><a class="active" href="index.html">고객센터</a></nav></div></header>
+<div class="customerBanner"><span>ISA CORPORATION · CUSTOMER SUPPORT</span><h1>고객센터</h1></div>
+<main class="customerLayout"><aside class="customerSidebar"><div class="customerSideTitle">고객센터</div><a class="customerSideLink active" href="index.html">온라인 문의</a></aside>
+<section class="customerMain"><div class="customerHeading"><h1>온라인 문의</h1><span>Home &gt; 고객센터 &gt; 온라인 문의</span></div><p class="customerIntro">ISA상사에 궁금하신 사항을 남겨주세요. 제품, 견적, 샘플, 거래 제안 등 다양한 문의를 위한 공간입니다.</p>
+<form class="inquiryForm" onsubmit="return false;"><div class="formRow"><label for="inqTitle">제목 <em>*</em></label><div><input id="inqTitle" type="text" placeholder="문의 제목을 입력해 주세요." required></div></div><div class="formRow"><label for="inqName">이름 <em>*</em></label><div><input id="inqName" type="text" placeholder="성함을 입력해 주세요." required></div></div><div class="formRow"><label for="inqPhone">전화번호 <em>*</em></label><div><input id="inqPhone" type="tel" placeholder="010-0000-0000" required></div></div><div class="formRow"><label for="inqCompany">회사명</label><div><input id="inqCompany" type="text" placeholder="회사명을 입력해 주세요."></div></div><div class="formRow"><label for="inqEmail">이메일 <em>*</em></label><div><input id="inqEmail" type="email" placeholder="example@company.com" required></div></div><div class="formRow"><label for="inqContent">내용 <em>*</em></label><div><textarea id="inqContent" rows="9" placeholder="문의하실 내용을 입력해 주세요." required></textarea></div></div><div class="formRow"><label for="inqFile">첨부파일</label><div><input id="inqFile" type="file"><small>첨부파일 전송 기능은 추후 연동 예정입니다.</small></div></div></form>
+<div class="privacySection"><h2>개인정보 수집·이용 안내</h2><p>개인정보 수집·이용 안내문은 회사 담당자의 검토 후 등록할 예정입니다.</p><label><input type="checkbox" disabled> 개인정보 수집·이용에 동의합니다.</label></div><div class="submitArea"><button type="button" disabled>문의 접수 (준비 중)</button></div><p class="prototypeNote">현재는 홈페이지 시제품으로, 문의 내용이 저장되거나 발송되지 않습니다.</p>
+</section></main>
+<footer class="footer"><div class="wrap footer-inner"><img src="../images/ISA-footer-Logo.png" alt="ISA상사 로고" class="footer-logo"><div class="footer-info"><p><strong>(주)아이에스에이 상사</strong> | 대표이사 : 차승민 | 주소 : 서울특별시 강남구 압구정로30길 51(신사동, I.S.A빌딩) 8층</p><p>TEL : 02-540-2000 | FAX : 02-3447-5800 | E-mail : webmaster@isaco.co.kr</p><p class="copyright">Copyright © 2020 ISA CO., LTD. All Rights Reserved.</p></div></div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
