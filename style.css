@@ -42,3 +42,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .banner p.heroCompany{font-size:inherit!important;font-weight:inherit!important;line-height:1.15!important;letter-spacing:-0.03em!important;color:#251a9c!important;margin:24px 0 18px!important}
 .banner p.heroCompany,.banner p.heroCompany span{color:#416da7!important}
 .banner p.heroCompany{font-size:clamp(36px,4.5vw,72px)!important;font-weight:800!important}
+.productBanner{width:100%;height:clamp(170px,17.7vw,340px);background:url("images/product_intro.jpg") center center/cover no-repeat}
