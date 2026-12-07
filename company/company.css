@@ -1,0 +1,23 @@
+/* 회사소개 페이지 전용 스타일: 기존 홈페이지 style.css와 별도로 적용 */
+.companyPage{background:#fff;color:#18243a;min-height:calc(100vh - 140px)}
+.companyLayout{max-width:1300px;margin:0 auto;padding:56px 24px 90px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+.companySide{border:1px solid #e0e4ea;border-radius:4px;overflow:hidden;background:#fff}
+.companySideTitle{background:linear-gradient(115deg,#3e669f,#6a9bca);padding:30px 24px;color:#fff;font-size:25px;font-weight:750}
+.companySide a{display:block;padding:21px 24px;color:#222;text-decoration:none;border-top:1px solid #e1e4e8;font-size:17px;transition:background .15s}
+.companySide a:hover{background:#f4f7fb}
+.companySide a.active{color:#386da9;font-weight:750;background:#f8fafd}
+.companyMain{min-width:0}
+.companyHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid #d9dfe5;padding:5px 0 22px;margin-bottom:36px}
+.companyHeading h1{font-size:32px;line-height:1.3;margin:0;font-weight:750;color:#151515}
+.breadcrumb{color:#738091;font-size:13px;white-space:nowrap}
+.companyImage{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.imagePlaceholder{min-height:400px;background:#f5f7fa;border:1px dashed #ccd3dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;color:#65748a}
+.imagePlaceholder strong{font-size:20px;color:#334761}.imagePlaceholder code{font-size:14px}
+.locationContact{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.locationContactItem{display:flex;gap:16px;align-items:center;padding:16px 0;color:#263349}
+.locationIcon{width:60px;height:60px;border-radius:50%;background:#4c7ab7;color:#fff;display:grid;place-items:center;font-size:25px;flex:none}
+.locationContactItem strong{display:block;color:#4c7ab7;font-size:17px;margin-bottom:5px}
+.locationContactItem span{line-height:1.6;font-size:15px}
+.mapFrame{display:block;width:100%;height:480px;border:0;background:#eef1f5}
+.mapExternal{margin-top:12px;text-align:right}.mapExternal a{color:#346daa;text-decoration:none;font-size:14px}
+@media(max-width:800px){.companyLayout{grid-template-columns:1fr;gap:26px;padding:30px 16px 64px}.companySideTitle{padding:18px;font-size:22px}.companySide nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.companySide a{padding:15px 12px;font-size:14px;text-align:center;border-right:1px solid #e1e4e8}.companyHeading{display:block}.companyHeading h1{font-size:27px}.breadcrumb{margin-top:10px;white-space:normal}.locationContact{grid-template-columns:1fr;gap:0}.mapFrame{height:360px}.imagePlaceholder{min-height:280px}}
