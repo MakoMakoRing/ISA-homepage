@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조사별 제품 | ISA상사</title>
+<link rel="stylesheet" href="../style.css?v=4">
+<style>
+/* 제조사 상세 페이지 전용: 회사소개/고객센터의 공통 레이아웃을 따릅니다. */
+.manufacturerDetailPage{background:#fff}
+.manufacturerDetailPage .productLayout{background:#fff}
+.manufacturerDetailPage .makerSide{margin-top:0}
+.manufacturerDetailPage .makerSideList a.is-active{background:#f0f5fb;color:#386da9;font-weight:750;border-left:4px solid #527db9;padding-left:16px}
+.manufacturerContent{min-width:0}
+.manufacturerContact{background:#f8fafd;border:1px solid #e0e7f0;border-radius:6px;padding:20px 24px;margin:0 0 32px}
+.manufacturerContact h2{font-size:19px;margin:0 0 9px;color:#24364f}
+.manufacturerContact p{font-size:14px;color:#6b7684;margin:0;line-height:1.7}
+.manufacturerProductsHead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.manufacturerProductsHead h2{font-size:23px;margin:0;color:#17243a}
+.manufacturerProductsHead .count{color:#607084;font-size:15px;font-weight:600}
+.manufacturerProductSearch{width:min(100%,310px);box-sizing:border-box;padding:12px 14px;border:1px solid #d7dfe7;border-radius:5px;font:inherit;background:#fff}
+.manufacturerTableWrap{overflow-x:auto;border-top:2px solid #334761}
+.manufacturerTable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:740px;color:#263349;font-size:13px}
+.manufacturerTable thead{background:#f7f9fc}
+.manufacturerTable th{padding:15px 11px;text-align:left;border-bottom:1px solid #d7dfe7;font-size:13px;color:#283d58}
+.manufacturerTable td{padding:15px 11px;border-bottom:1px solid #e5e9ee;line-height:1.6;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.manufacturerTable tbody tr:hover{background:#fafcff}
+.manufacturerTable th:nth-child(1){width:22%}.manufacturerTable th:nth-child(2){width:19%}.manufacturerTable th:nth-child(3){width:16%}.manufacturerTable th:nth-child(4){width:21%}.manufacturerTable th:nth-child(5){width:22%}
+.manufacturerTable .productName{font-weight:700;color:#283f67}
+.manufacturerPager{display:flex;justify-content:center;align-items:center;gap:13px;padding:23px 0}
+.manufacturerPager button{border:1px solid #d6dce5;background:#fff;border-radius:5px;padding:9px 16px;font:inherit;cursor:pointer}
+.manufacturerPager button:disabled{opacity:.4;cursor:default}
+.manufacturerPager span{font-size:14px;color:#5d6878}
+.manufacturerEmpty{padding:25px 10px;color:#6b7684;text-align:center}
+@media(max-width:800px){.manufacturerContact{padding:17px}.manufacturerProductsHead h2{font-size:20px}.manufacturerProductSearch{width:100%}}
+</style>
+</head>
+<body class="productPage manufacturerDetailPage">
+<header class="top"><div class="wrap nav"><a href="../index.html" class="brand"><img src="../images/ISA Logo.png" alt="ISA상사 로고" class="site-logo"></a><button class="menu" onclick="toggleMenu()" aria-label="메뉴 펼치기">☰</button><nav class="navLinks"><a href="../index.html">HOME</a><a href="../company/index.html">회사소개</a><a class="active" href="../product/index.html">제품소개</a><a href="../customer/index.html">고객센터</a></nav></div><div class="megaMenu"><div class="wrap megaMenuInner"><div class="megaMenuColumn"><a class="megaMenuTitle" href="../company/index.html">회사소개</a><a href="../company/ceo.html">CEO 인사말</a><a href="../company/history.html">연혁</a><a href="../company/organization.html">조직도</a><a href="../company/location.html">오시는 길</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../product/index.html">제품소개</a><a href="../product/index.html">분류별 제품</a><a href="index.html">제조사별 제품</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../customer/index.html">고객센터</a><a href="../customer/index.html">온라인 문의</a></div></div></div></header>
+<main><div class="productBanner"></div><div class="productLayout"><aside class="productSidebarStack"><div class="productSide"><div class="productSideTitle">제품소개</div><nav aria-label="제품소개 하위 메뉴"><a href="../product/index.html">분류별 제품</a><a class="active" href="index.html">제조사별 제품</a></nav></div><div class="makerSide"><div class="makerSideTitle">제조사</div><div class="makerSideList" id="makerSideList"></div></div></aside><div class="productMain manufacturerContent"><div class="productHeading"><h1 id="manufacturerTitle">제조사별 제품</h1><div class="breadcrumb">Home &gt; 제품소개 &gt; <a href="index.html" style="color:inherit;text-decoration:none">제조사별 제품</a> &gt; <span id="crumbMaker">제조사</span></div></div><section class="manufacturerContact"><h2>담당자 안내</h2><p>담당자별 연락처는 추후 확인 후 등록할 예정입니다. 문의는 <a href="../customer/index.html">고객센터</a>를 이용해 주세요.</p></section><div class="manufacturerProductsHead"><div><h2>취급 제품 <span id="productTotal" class="count"></span></h2></div><input id="manufacturerSearch" class="manufacturerProductSearch" type="search" placeholder="제품명·화학물질명·분야·용도 검색" aria-label="제조사 제품 검색"></div><div class="manufacturerTableWrap"><table class="manufacturerTable"><thead><tr><th>제품명</th><th>화학물질명</th><th>분야</th><th>용도</th><th>제품설명</th></tr></thead><tbody id="manufacturerProductRows"></tbody></table></div><div class="manufacturerPager"><button type="button" id="manufacturerPrev">이전</button><span id="manufacturerPageInfo"></span><button type="button" id="manufacturerNext">다음</button></div><p id="manufacturerNotice" class="manufacturerEmpty" hidden></p></div></div></main>
+<footer class="footer"><div class="wrap footer-inner"><img src="../images/ISA-footer-Logo.png" alt="ISA상사 로고" class="footer-logo"><div class="footer-info"><p><strong>(주)아이에스에이 상사</strong> | 대표이사 : 차승민 | 주소 : 서울특별시 강남구 압구정로30길 51(신사동, I.S.A빌딩) 8층</p><p>TEL : 02-540-2000 | FAX : 02-3447-5800 | E-mail : webmaster@isaco.co.kr</p><p class="copyright">Copyright © 2020 ISA CO., LTD. All Rights Reserved.</p></div></div></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+<script src="detail.js"></script>
+</body></html>
