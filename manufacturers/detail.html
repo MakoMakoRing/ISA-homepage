@@ -34,6 +34,39 @@
 .manufacturerEmpty{padding:25px 10px;color:#6b7684;text-align:center}
 @media(max-width:800px){.manufacturerContact{padding:17px}.manufacturerProductsHead h2{font-size:20px}.manufacturerProductSearch{width:100%}}
 </style>
+<style>
+.manufacturerContactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.manufacturerContactCard {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.manufacturerContactCard h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  color: #111;
+}
+
+.manufacturerContactCard p {
+  font-size: 17px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .manufacturerContactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body class="productPage manufacturerDetailPage">
 <header class="top"><div class="wrap nav"><a href="../index.html" class="brand"><img src="../images/ISA Logo.png" alt="ISA상사 로고" class="site-logo"></a><button class="menu" onclick="toggleMenu()" aria-label="메뉴 펼치기">☰</button><nav class="navLinks"><a href="../index.html">HOME</a><a href="../company/index.html">회사소개</a><a class="active" href="../product/index.html">제품소개</a><a href="../customer/index.html">고객센터</a></nav></div><div class="megaMenu"><div class="wrap megaMenuInner"><div class="megaMenuColumn"><a class="megaMenuTitle" href="../company/index.html">회사소개</a><a href="../company/ceo.html">CEO 인사말</a><a href="../company/history.html">연혁</a><a href="../company/organization.html">조직도</a><a href="../company/location.html">오시는 길</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../product/index.html">제품소개</a><a href="../product/index.html">분류별 제품</a><a href="index.html">제조사별 제품</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../customer/index.html">고객센터</a><a href="../customer/index.html">온라인 문의</a></div></div></div></header>
