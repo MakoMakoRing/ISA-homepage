@@ -19,8 +19,6 @@ function renderContacts(){
   const notice = $('manufacturerNotice');
   if (!notice) return;
 
-  const container = notice.parentElement;
-
   const grid = document.createElement('div');
   grid.className = 'manufacturerContactGrid';
 
@@ -51,7 +49,7 @@ function renderContacts(){
     grid.append(card);
   }
 
-  container.replaceChildren(grid);
+  notice.replaceWith(grid);
 }
 makeSidebar();
 if(!maker){$('manufacturerTitle').textContent='제조사를 선택해 주세요';$('crumbMaker').textContent='제조사 미선택';$('manufacturerNotice').textContent='왼쪽 제조사 목록이나 제조사별 제품 첫 화면에서 제조사를 선택해 주세요.';$('manufacturerNotice').hidden=false;$('manufacturerSearch').disabled=true;$('manufacturerPrev').disabled=true;$('manufacturerNext').disabled=true;return;}
