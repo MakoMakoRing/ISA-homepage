@@ -104,3 +104,7 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 @media(max-width:1000px){.productPage .productLayout{gap:24px;grid-template-columns:220px minmax(0,1fr)}.productPage .categoryFilterFields{grid-template-columns:repeat(2,minmax(0,1fr))}.productPage .categoryFilterFields>div:first-child{grid-column:1/-1}}
 @media(max-width:800px){.productPage .productLayout{grid-template-columns:1fr}.productPage .categorySideTitle{padding:18px;font-size:22px}.productPage .categorySideList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:250px}.productPage .categorySideButton{font-size:14px;padding:12px 11px}.productPage .categorySideButton span{font-size:11px}}
 @media(max-width:640px){.productPage .categoryFilterPanel{padding:18px}.productPage .categoryFilterFields{grid-template-columns:1fr}.productPage .categoryFilterFields>div:first-child{grid-column:auto}.productPage #results{grid-template-columns:1fr}.productPage .categoryDetailFields{grid-template-columns:1fr}.productPage .categoryInlineDetail{padding:20px 18px}.productPage .categoryDetailHeader h3{font-size:20px}.productPage .categoryReset{width:100%}.productPage .categorySideList{grid-template-columns:1fr 1fr}}
+
+/* 분류별 제품 카드 글씨 가독성 조정 — 다른 페이지에는 적용되지 않음 */
+.productPage #results .categoryProduct h3{font-size:21px;color:#181818;font-weight:750;line-height:1.4}
+.productPage #results .categoryProduct p{font-size:15px;color:#242424;line-height:1.7}

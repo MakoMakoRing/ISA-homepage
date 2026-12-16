@@ -61,8 +61,8 @@ function resetFilter() {
 
 function categoryTags(product) {
   const subs = Array.isArray(product.sub) ? product.sub : [];
-  return `<div class="tags categoryProductTags"><span class="tag tagMajor">대분류 · ${esc(product.category || '미분류')}</span>` +
-    subs.map(name => `<span class="tag tagSub">중분류 · ${esc(name)}</span>`).join('') + '</div>';
+  return `<div class="tags categoryProductTags"><span class="tag tagMajor">대분류: ${esc(product.category || '미분류')}</span>` +
+    subs.map(name => `<span class="tag tagSub">중분류: ${esc(name)}</span>`).join('') + '</div>';
 }
 function categoryCard(product) {
   return `<button type="button" class="product categoryProduct" data-product-id="${Number(product.id)}" aria-expanded="false" onclick="showInlineDetail(${Number(product.id)})">` +
