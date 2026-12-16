@@ -1,60 +1,119 @@
-(()=>{
-'use strict';
-const data=Array.isArray(window.ISA_DATA)?window.ISA_DATA:[];
-const makers=[...new Set(data.map(x=>String(x.maker||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en'));
-const params=new URLSearchParams(location.search);
-const requested=params.get('maker')||'';
-const maker=makers.find(m=>m===requested)||makers.find(m=>m.toLowerCase()===requested.toLowerCase())||'';
-const $=id=>document.getElementById(id);
-const pageSize=15;
-let page=1;
-function node(tag,value,className){const el=document.createElement(tag);el.textContent=(value===null||value===undefined||String(value).trim()==='')?'—':String(value);if(className)el.className=className;return el;}
-function makeSidebar(){const list=$('makerSideList');const fragment=document.createDocumentFragment();for(const name of makers){const a=document.createElement('a');a.href='detail.html?maker='+encodeURIComponent(name);a.textContent=name;if(name===maker){a.classList.add('is-active');a.setAttribute('aria-current','page')}fragment.append(a)}list.replaceChildren(fragment);}
-function description(item){return item.description||item.desc||item.detail||item.explanation||'';}
-function searchText(item){return [item.name,item.chemical,item.field,item.use,description(item),item.category,Array.isArray(item.sub)?item.sub.join(' '):item.sub].filter(Boolean).join(' ').toLocaleLowerCase();}
-function render(){const q=$('manufacturerSearch').value.trim().toLocaleLowerCase();const matches=data.filter(x=>x.maker===maker&&(!q||searchText(x).includes(q)));const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.min(Math.max(1,page),pages);const body=$('manufacturerProductRows');const fragment=document.createDocumentFragment();for(const item of matches.slice((page-1)*pageSize,page*pageSize)){const tr=document.createElement('tr');for(const [value,cls] of [[item.name,'productName'],[item.chemical,''],[item.field,''],[item.use,''],[description(item),'']])tr.append(node('td',value,cls));fragment.append(tr)}body.replaceChildren(fragment);if(!matches.length){const tr=document.createElement('tr');const td=node('td','검색된 제품이 없습니다.');td.colSpan=5;td.className='manufacturerEmpty';tr.append(td);body.append(tr)}$('productTotal').textContent=`(${matches.length.toLocaleString('ko-KR')}개)`;$('manufacturerPageInfo').textContent=`${page} / ${pages}`;$('manufacturerPrev').disabled=page<=1;$('manufacturerNext').disabled=page>=pages;}
-function renderContacts(){
-  const contacts = window.ISA_CONTACTS?.[maker] || [];
+(() => {
+  'use strict';
+  const data = Array.isArray(window.ISA_DATA) ? window.ISA_DATA : [];
+  const makers = [...new Set(data.map(x => String(x.maker || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b,'en'));
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('maker') || '';
+  const maker = makers.find(m => m === requested) || makers.find(m => m.toLowerCase() === requested.toLowerCase()) || '';
+  const $ = id => document.getElementById(id);
+  const pageSize = 15;
+  let page = 1;
 
-  const notice = $('manufacturerNotice');
-  if (!notice) return;
-
-  const grid = document.createElement('div');
-  grid.className = 'manufacturerContactGrid';
-
-  for (const person of contacts) {
-    const card = document.createElement('div');
-    card.className = 'manufacturerContactCard';
-
-    const name = document.createElement('h3');
-    name.textContent =
-      (person.name || 'OOO') +
-      (person.role ? ' ' + person.role : '') +
-      (person.area ? ' (' + person.area + ')' : '');
-
-    const tel = document.createElement('p');
-    tel.textContent = 'TEL : ' + (person.tel || 'OOO');
-
-    const email = document.createElement('p');
-    email.textContent = 'E-mail : ' + (person.email || 'OOO');
-
-    card.append(name, tel, email);
-    grid.append(card);
+  function node(tag, value, className) {
+    const el = document.createElement(tag);
+    el.textContent = value === null || value === undefined || String(value).trim() === '' ? '—' : String(value);
+    if (className) el.className = className;
+    return el;
+  }
+  function makeSidebar() {
+    const list = $('makerSideList');
+    if (!list) return;
+    const fragment = document.createDocumentFragment();
+    for (const name of makers) {
+      const a = document.createElement('a');
+      a.href = 'detail.html?maker=' + encodeURIComponent(name);
+      a.textContent = name;
+      if (name === maker) { a.classList.add('is-active'); a.setAttribute('aria-current','page'); }
+      fragment.append(a);
+    }
+    list.replaceChildren(fragment);
+  }
+  function description(item) { return item.description || item.desc || item.detail || item.explanation || ''; }
+  function searchText(item) {
+    return [item.name, item.chemical, item.field, item.use, description(item), item.category,
+      Array.isArray(item.sub) ? item.sub.join(' ') : item.sub].filter(Boolean).join(' ').toLocaleLowerCase();
+  }
+  function render() {
+    const input = $('manufacturerSearch');
+    const q = input ? input.value.trim().toLocaleLowerCase() : '';
+    const matches = data.filter(x => x.maker === maker && (!q || searchText(x).includes(q)));
+    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(Math.max(1, page), pages);
+    const body = $('manufacturerProductRows');
+    if (!body) return;
+    const fragment = document.createDocumentFragment();
+    for (const item of matches.slice((page-1)*pageSize,page*pageSize)) {
+      const tr = document.createElement('tr');
+      for (const [value, cls] of [[item.name,'productName'],[item.chemical,''],[item.field,''],[item.use,''],[description(item),'']]) {
+        tr.append(node('td',value,cls));
+      }
+      fragment.append(tr);
+    }
+    body.replaceChildren(fragment);
+    if (!matches.length) {
+      const tr = document.createElement('tr');
+      const td = node('td','검색된 제품이 없습니다.');
+      td.colSpan = 5;
+      td.className = 'manufacturerEmpty';
+      tr.append(td); body.append(tr);
+    }
+    if ($('productTotal')) $('productTotal').textContent = `(${matches.length.toLocaleString('ko-KR')}개)`;
+    if ($('manufacturerPageInfo')) $('manufacturerPageInfo').textContent = `${page} / ${pages}`;
+    if ($('manufacturerPrev')) $('manufacturerPrev').disabled = page <= 1;
+    if ($('manufacturerNext')) $('manufacturerNext').disabled = page >= pages;
   }
 
-  if (!contacts.length) {
-    const card = document.createElement('div');
-    card.className = 'manufacturerContactCard';
-    card.textContent = '담당자 : OOO';
-    grid.append(card);
+  // 담당자 영역만 교체합니다. 부모 컨테이너 및 제품 표는 절대로 비우지 않습니다.
+  function renderContacts() {
+    const notice = $('manufacturerNotice');
+    if (!notice || !maker) return;
+    const directory = window.ISA_CONTACTS || {};
+    const entries = Array.isArray(directory[maker]) && directory[maker].length
+      ? directory[maker] : [{name:'OOO',role:'',tel:'OOO',email:'OOO'}];
+    const grid = document.createElement('div');
+    grid.className = 'isaManufacturerContactGrid';
+    for (const person of entries) {
+      const card = document.createElement('div');
+      card.className = 'isaManufacturerContactCard';
+      const title = document.createElement('h3');
+      title.textContent = (person.name || 'OOO') + (person.role ? ' ('+person.role+')' : '');
+      const tel = document.createElement('p');
+      tel.textContent = 'TEL : ' + (person.tel || 'OOO');
+      const email = document.createElement('p');
+      email.textContent = 'E-mail : ' + (person.email || 'OOO');
+      card.append(title,tel,email);
+      grid.append(card);
+    }
+    notice.replaceWith(grid);
+  }
+  function injectContactStyle() {
+    if (document.getElementById('isaContactCss')) return;
+    const style = document.createElement('style');
+    style.id = 'isaContactCss';
+    style.textContent = `
+      .isaManufacturerContactGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:20px;margin:16px 0 24px;align-items:stretch}
+      .isaManufacturerContactCard{background:#fff;border:1px solid #dedede;border-radius:14px;padding:24px 28px;min-width:0}
+      .isaManufacturerContactCard h3{font-size:21px;line-height:1.4;color:#202938;margin:0 0 16px;font-weight:700;overflow-wrap:anywhere}
+      .isaManufacturerContactCard p{font-size:16px;line-height:1.55;margin:4px 0;color:#343e4b;overflow-wrap:anywhere}
+      @media(max-width:700px){.isaManufacturerContactGrid{grid-template-columns:1fr}.isaManufacturerContactCard{padding:20px}}
+    `;
+    document.head.append(style);
   }
 
-  notice.replaceWith(grid);
-}
-makeSidebar();
-if(!maker){$('manufacturerTitle').textContent='제조사를 선택해 주세요';$('crumbMaker').textContent='제조사 미선택';$('manufacturerNotice').textContent='왼쪽 제조사 목록이나 제조사별 제품 첫 화면에서 제조사를 선택해 주세요.';$('manufacturerNotice').hidden=false;$('manufacturerSearch').disabled=true;$('manufacturerPrev').disabled=true;$('manufacturerNext').disabled=true;return;}
-document.title=maker+' | 제조사별 제품 | ISA상사';$('manufacturerTitle').textContent=maker;$('crumbMaker').textContent=maker;
-$('manufacturerSearch').addEventListener('input',()=>{page=1;render()});$('manufacturerPrev').addEventListener('click',()=>{page--;render()});$('manufacturerNext').addEventListener('click',()=>{page++;render()});
-renderContacts();
-render();
+  makeSidebar();
+  if (!maker) {
+    if ($('manufacturerTitle')) $('manufacturerTitle').textContent='제조사를 선택해 주세요';
+    if ($('crumbMaker')) $('crumbMaker').textContent='제조사 미선택';
+    if ($('manufacturerNotice')) { $('manufacturerNotice').textContent='왼쪽 제조사 목록이나 제조사별 제품 첫 화면에서 제조사를 선택해 주세요.'; $('manufacturerNotice').hidden=false; }
+    for (const id of ['manufacturerSearch','manufacturerPrev','manufacturerNext']) if ($(id)) $(id).disabled=true;
+    return;
+  }
+  document.title=maker+' | 제조사별 제품 | ISA상사';
+  if ($('manufacturerTitle')) $('manufacturerTitle').textContent=maker;
+  if ($('crumbMaker')) $('crumbMaker').textContent=maker;
+  if ($('manufacturerSearch')) $('manufacturerSearch').addEventListener('input',()=>{page=1;render();});
+  if ($('manufacturerPrev')) $('manufacturerPrev').addEventListener('click',()=>{page--;render();});
+  if ($('manufacturerNext')) $('manufacturerNext').addEventListener('click',()=>{page++;render();});
+  render(); // 제품 목록을 담당자 카드보다 먼저 렌더링
+  try { injectContactStyle(); renderContacts(); } catch(err) { console.error('담당자 카드 표시 오류:',err); }
 })();
