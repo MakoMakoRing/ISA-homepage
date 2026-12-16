@@ -48,3 +48,59 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .productSidebarStack{display:flex;flex-direction:column;gap:28px;min-width:0}.productSidebarStack .productSide{width:100%;box-sizing:border-box}.makerSide{border:1px solid #e0e4ea;border-radius:4px;overflow:hidden;background:#fff}.makerSideTitle{background:linear-gradient(115deg,#3D4656,#707D90);padding:30px 24px;color:#fff;font-size:25px;font-weight:750}.makerSideList{max-height:1000px;overflow-y:auto}.makerSideList a{display:block;padding:17px 20px;border-top:1px solid #e1e4e8;color:#222;text-decoration:none;font-size:16px;font-weight:650;line-height:1.5;overflow-wrap:break-word;transition:background .15s}.makerSideList a:hover{background:#f4f7fb;color:#386da9;font-weight:700}@media(max-width:800px){.productSidebarStack{gap:20px}.makerSideTitle{padding:18px;font-size:22px}.makerSideList{max-height:300px}.makerSideList a{padding:13px 16px}}
 #allMakerGrid{display:block}.makerAlphaGroup{display:grid;grid-template-columns:65px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:35px}.makerAlphaLetter{font-size:38px;font-weight:800;color:#5279ac;line-height:1.5}.makerAlphaCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.makerAlphaCards .makerButton{width:100%;min-height:75px;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;text-align:center;background:#fff;border:1px solid #dce3eb;border-radius:6px;cursor:pointer;transition:background .2s,border-color .2s}.makerAlphaCards .makerButton:hover{background:#f4f7fb;border-color:#8ca9cd}.makerAlphaCards .makerButton span{font-size:14px;font-weight:600;overflow-wrap:anywhere}.makerAlphaCards .makerButton b{font-size:12px;color:#8491a2}@media(max-width:800px){.makerAlphaGroup{grid-template-columns:35px minmax(0,1fr);gap:10px}.makerAlphaLetter{font-size:28px}.makerAlphaCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(max-width:480px){.makerAlphaCards{grid-template-columns:1fr}}
 .productMain .productHeading{margin-bottom:12px}.productMain .section.soft{padding-top:10px!important}
+
+
+/* ===== 분류별 제품 레이아웃 개편 (product/index.html 전용) ===== */
+.productPage .productLayout{max-width:1500px;grid-template-columns:260px minmax(0,1fr);gap:34px}
+.productPage .categorySide{background:#fff;border:1px solid #e0e4ea;border-radius:4px;overflow:hidden}
+.productPage .categorySideTitle{background:linear-gradient(115deg,#3D4656,#707D90);padding:30px 24px;color:#fff;font-size:25px;font-weight:750}
+.productPage .categorySideList{display:flex;flex-direction:column;max-height:700px;overflow:auto}
+.productPage .categorySideButton{border:0;border-top:1px solid #e1e4e8;background:#fff;padding:17px 17px 17px 20px;color:#222;text-align:left;font-size:16px;font-weight:650;line-height:1.5;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere;transition:background .15s}
+.productPage .categorySideButton span{font-size:12px;font-weight:500;color:#8a98a8;flex:none}
+.productPage .categorySideButton:hover{background:#f4f7fb}
+.productPage .categorySideButton.active{background:#f1f5fb;color:#386da9;font-weight:750;box-shadow:inset 4px 0 #5c7eb8}
+.productPage .categoryCatalog{display:flex;flex-direction:column;gap:29px}
+.productPage .categorySearchSection{padding-top:10px!important;padding-bottom:40px!important}
+.productPage .categoryFilterPanel{padding:22px 24px;scroll-margin-top:24px}
+.productPage .categoryFilterPanel h3{font-size:18px;margin:0 0 17px}
+.productPage .categoryFilterFields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.productPage .categoryFilterFields>div{min-width:0}
+.productPage .categoryFilterPanel label{font-size:12px;font-weight:750;color:#66798e;display:block;margin-bottom:6px}
+.productPage .categorySubField{margin-top:18px}
+.productPage .categoryFilterPanel .smallcat{max-height:100px;overflow-y:auto;margin-top:6px;align-content:flex-start;gap:6px}
+.productPage .categoryFilterPanel .chip{font-size:12px;padding:4px 11px}
+.productPage .categoryReset{width:auto;min-width:158px;margin-top:15px;padding:10px 18px}
+.productPage #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.productPage #results .categoryProduct{width:100%;min-width:0;min-height:187px}
+.productPage #results .categoryProduct.isSelected{border-color:#547eb6;background:#f9fbff;box-shadow:0 0 0 1px #547eb6}
+.productPage .categoryProductTags{margin-top:auto}
+.productPage .tagMajor{background:#eaf1fc;color:#315e9c;font-weight:650;border:1px solid #c6d8ef}
+.productPage .tagSub{background:#f6f7f9;color:#526074;border:1px solid #e0e5eb}
+.productPage .productExpandHint{align-self:flex-end;font-size:12px;color:#587ba7;margin-top:12px;font-weight:650}
+.productPage .categoryDetailRow{grid-column:1/-1;min-width:0;animation:categorySlide .18s ease-out}
+.productPage .categoryInlineDetail{border:1px solid #9bb4d5;background:#fff;border-radius:12px;padding:27px 29px;box-shadow:0 12px 30px rgba(23,57,99,.075)}
+.productPage .categoryDetailHeader{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.productPage .categoryDetailHeader .maker{font-size:12px;color:#416da7;font-weight:850;letter-spacing:.5px}
+.productPage .categoryDetailHeader h3{font-size:23px;color:#20374e;margin:9px 0 0}
+.productPage .categoryDetailClose{width:36px;height:36px;border:0;border-radius:50%;background:#edf2f8;color:#344966;font-size:23px;flex:none}
+.productPage .categoryInlineDetail>.tags{margin-top:15px}
+.productPage .categoryDetailFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:19px 0 0}
+.productPage .categoryDetailItem{padding:13px 0;border-bottom:1px solid #e7ecf2;min-width:0}
+.productPage .categoryDetailItem dt{color:#7c8a9c;font-size:12px}
+.productPage .categoryDetailItem dd{margin:4px 0 0;line-height:1.65;font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+.productPage .categoryDescription,.productPage .categoryContactSection{margin-top:24px}
+.productPage .categoryDescription h4,.productPage .categoryContactSection h4{font-size:16px;color:#24364a;margin:0 0 11px}
+.productPage .categoryDescription p{margin:0;white-space:pre-line;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.productPage .categoryContactGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.productPage .categoryContactCard{border:1px solid #e0e6ed;background:#fafcfe;border-radius:9px;padding:16px 18px;font-size:13px;overflow-wrap:anywhere}
+.productPage .categoryContactName{font-size:15px;font-weight:750;color:#273850;margin-bottom:9px}
+.productPage .categoryContactRole{display:inline-block;font-size:12px;color:#687c94;font-weight:500;margin-left:6px}
+.productPage .categoryContactCard a{color:#315f98;text-decoration:none}
+.productPage .categoryContactCard a:hover{text-decoration:underline}
+.productPage .categoryContactEmpty{font-size:13px;color:#758497}
+.productPage .categoryDetailActions{display:flex;justify-content:flex-end;margin-top:24px}
+.productPage .categoryDetailActions .btn{font-size:13px}
+@keyframes categorySlide{from{opacity:.5;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.productPage .productLayout{gap:24px;grid-template-columns:220px minmax(0,1fr)}.productPage .categoryFilterFields{grid-template-columns:repeat(2,minmax(0,1fr))}.productPage .categoryFilterFields>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.productPage .productLayout{grid-template-columns:1fr}.productPage .categorySideTitle{padding:18px;font-size:22px}.productPage .categorySideList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:250px}.productPage .categorySideButton{font-size:14px;padding:12px 11px}.productPage .categorySideButton span{font-size:11px}}
+@media(max-width:640px){.productPage .categoryFilterPanel{padding:18px}.productPage .categoryFilterFields{grid-template-columns:1fr}.productPage .categoryFilterFields>div:first-child{grid-column:auto}.productPage #results{grid-template-columns:1fr}.productPage .categoryDetailFields{grid-template-columns:1fr}.productPage .categoryInlineDetail{padding:20px 18px}.productPage .categoryDetailHeader h3{font-size:20px}.productPage .categoryReset{width:100%}.productPage .categorySideList{grid-template-columns:1fr 1fr}}
