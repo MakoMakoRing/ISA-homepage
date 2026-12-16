@@ -62,30 +62,78 @@
     if ($('manufacturerPrev')) $('manufacturerPrev').disabled = page <= 1;
     if ($('manufacturerNext')) $('manufacturerNext').disabled = page >= pages;
   }
+function renderContacts() {
+  if (!maker) return;
 
-  // 담당자 영역만 교체합니다. 부모 컨테이너 및 제품 표는 절대로 비우지 않습니다.
-  function renderContacts() {
-    const notice = $('manufacturerNotice');
-    if (!notice || !maker) return;
-    const directory = window.ISA_CONTACTS || {};
-    const entries = Array.isArray(directory[maker]) && directory[maker].length
-      ? directory[maker] : [{name:'OOO',role:'',tel:'OOO',email:'OOO'}];
-    const grid = document.createElement('div');
-    grid.className = 'isaManufacturerContactGrid';
-    for (const person of entries) {
-      const card = document.createElement('div');
-      card.className = 'isaManufacturerContactCard';
-      const title = document.createElement('h3');
-      title.textContent = (person.name || 'OOO') + (person.role ? ' ('+person.role+')' : '');
-      const tel = document.createElement('p');
-      tel.textContent = 'TEL : ' + (person.tel || 'OOO');
-      const email = document.createElement('p');
-      email.textContent = 'E-mail : ' + (person.email || 'OOO');
-      card.append(title,tel,email);
-      grid.append(card);
-    }
-    const productSection = $('manufacturerSearch').closest('section'); productSection.parentNode.insertBefore(grid, productSection); notice.remove();
+  const directory = window.ISA_CONTACTS || {};
+  const entries = Array.isArray(directory[maker]) && directory[maker].length
+    ? directory[maker]
+    : [{ name: 'OOO', role: '', tel: 'OOO', email: 'OOO' }];
+
+  const grid = document.createElement('div');
+  grid.className = 'isaManufacturerContactGrid';
+
+  for (const person of entries) {
+    const card = document.createElement('div');
+    card.className = 'isaManufacturerContactCard';
+
+    const title = document.createElement('h3');
+    title.textContent = (person.name || 'OOO') +
+      (person.role ? ' (' + person.role + ')' : '');
+
+    const tel = document.createElement('p');
+    tel.textContent = 'TEL : ' + (person.tel || 'OOO');
+
+    const email = document.createElement('p');
+    email.textContent = 'E-mail : ' + (person.email || 'OOO');
+
+    card.append(title, tel, email);
+    grid.append(card);
   }
+
+  // 기존 '담당자 안내' 제목을 찾습니다.
+  const heading = [...document.querySelectorAll('h2,h3,h4,strong')]
+    .find(el => el.textContent.trim() === '담당자 안내');
+
+  let panel = null;
+
+  if (heading) {
+    let el = heading.parentElement;
+
+    while (el && el !== document.body) {
+      const text = el.textContent || '';
+
+      if (
+        text.includes('담당자별 연락처') &&
+        !text.includes('취급 제품')
+      ) {
+        panel = el;
+        break;
+      }
+      el = el.parentElement;
+    }
+  }
+
+  // 기존 안내 상자의 정확한 위치에 담당자 카드를 넣습니다.
+  if (panel) {
+    panel.replaceWith(grid);
+  } else {
+    const notice = $('manufacturerNotice');
+
+    if (notice) {
+      notice.replaceWith(grid);
+    } else {
+      console.error('담당자 안내 영역을 찾지 못했습니다.');
+      return;
+    }
+  }
+
+  // 과거 코드로 생성된 중복 담당자 카드는 제거합니다.
+  document.querySelectorAll('.isaManufacturerContactGrid').forEach(el => {
+    if (el !== grid) el.remove();
+  });
+}
+
   function injectContactStyle() {
     if (document.getElementById('isaContactCss')) return;
     const style = document.createElement('style');
@@ -114,6 +162,6 @@
   if ($('manufacturerSearch')) $('manufacturerSearch').addEventListener('input',()=>{page=1;render();});
   if ($('manufacturerPrev')) $('manufacturerPrev').addEventListener('click',()=>{page--;render();});
   if ($('manufacturerNext')) $('manufacturerNext').addEventListener('click',()=>{page++;render();});
-  render(); // 제품 목록을 담당자 카드보다 먼저 렌더링
+  render();
   try { injectContactStyle(); renderContacts(); } catch(err) { console.error('담당자 카드 표시 오류:',err); }
 })();
