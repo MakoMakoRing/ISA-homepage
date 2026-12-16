@@ -84,7 +84,7 @@
       card.append(title,tel,email);
       grid.append(card);
     }
-    notice.replaceWith(grid);
+    const productSection = $('manufacturerSearch').closest('section'); productSection.parentNode.insertBefore(grid, productSection); notice.remove();
   }
   function injectContactStyle() {
     if (document.getElementById('isaContactCss')) return;
