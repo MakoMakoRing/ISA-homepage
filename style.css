@@ -108,3 +108,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 /* 분류별 제품 카드 글씨 가독성 조정 — 다른 페이지에는 적용되지 않음 */
 .productPage #results .categoryProduct h3{font-size:21px;color:#181818;font-weight:750;line-height:1.4}
 .productPage #results .categoryProduct p{font-size:15px;color:#242424;line-height:1.7}
+@media(min-width:801px){.top{height:auto}.top .nav{height:78px}.top .megaMenu{position:static;width:100%}}
