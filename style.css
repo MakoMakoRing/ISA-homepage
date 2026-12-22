@@ -109,3 +109,10 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .productPage #results .categoryProduct h3{font-size:21px;color:#181818;font-weight:750;line-height:1.4}
 .productPage #results .categoryProduct p{font-size:15px;color:#242424;line-height:1.7}
 @media(min-width:801px){.top{height:78px}.top .nav{height:100%}.top .megaMenu{display:block!important;position:absolute;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s ease,visibility 0s linear .5s}.top:hover .megaMenu,.top:focus-within .megaMenu{max-height:500px;visibility:visible;transition:max-height .5s ease,visibility 0s}}
+.banner{position:relative;background:none!important}
+.bannerSlides{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bannerSlide{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity .8s ease}
+.bannerSlide.active{opacity:1}
+.bannerSlide:nth-child(1){background-image:url("images/Homepage2.png")}
+.bannerSlide:nth-child(2){background-image:url("images/Global.png")}
+.bannerSlide:nth-child(3){background-image:url("images/Search.png")}
