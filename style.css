@@ -108,5 +108,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 /* 분류별 제품 카드 글씨 가독성 조정 — 다른 페이지에는 적용되지 않음 */
 .productPage #results .categoryProduct h3{font-size:21px;color:#181818;font-weight:750;line-height:1.4}
 .productPage #results .categoryProduct p{font-size:15px;color:#242424;line-height:1.7}
-@media(min-width:801px){.top{height:auto}.top .nav{height:78px}.top .megaMenu{position:static;width:100%}}
-@media(min-width:801px){.top .megaMenu{display:block;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s linear .3s}.top:hover .megaMenu,.top:focus-within .megaMenu{max-height:400px;visibility:visible;transition:max-height .3s ease,visibility 0s}}
+@media(min-width:801px){.top{height:78px}.top .nav{height:100%}.top .megaMenu{display:block!important;position:absolute;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s ease,visibility 0s linear .5s}.top:hover .megaMenu,.top:focus-within .megaMenu{max-height:500px;visibility:visible;transition:max-height .5s ease,visibility 0s}}
