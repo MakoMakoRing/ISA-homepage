@@ -120,3 +120,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .bannerDot{width:13px;height:13px;border:0;border-radius:50%;background:#bbb;opacity:.65;padding:0;cursor:pointer;transition:background .3s,opacity .3s}
 .bannerDot.active{background:#333;opacity:1}
 .bannerDot:hover{opacity:1}
+.langSwitch{display:flex;align-items:center;gap:7px;margin-left:18px;white-space:nowrap;font-size:13px;font-weight:700}.langSwitch a{color:#777;text-decoration:none}.langSwitch a.current,.langSwitch a:hover{color:#416da7}.langSwitch span{color:#aaa}
