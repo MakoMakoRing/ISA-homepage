@@ -124,3 +124,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 @media(min-width:801px){.top .nav{position:relative}.top .langSwitch{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;display:flex;align-items:center;gap:7px}}
 @media(min-width:801px){.top .langSwitch{right:-35px!important}}
 .banner p.heroCompany span{font-family:"Liberation Serif","Times New Roman",serif!important;font-weight:700!important;font-style:italic!important;letter-spacing:3px!important;color:#566CB3!important}
+@font-face{font-family:"ISA Liberation Serif";src:url("fonts/LiberationSerif-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}.banner p.heroCompany span{font-family:"ISA Liberation Serif",Georgia,serif!important;font-weight:700!important;font-style:italic!important;letter-spacing:3px!important;color:#566CB3!important}
