@@ -121,4 +121,4 @@ body,button,input,select,textarea{font-family:'Pretendard',sans-serif;}
 .bannerDot.active{background:#333;opacity:1}
 .bannerDot:hover{opacity:1}
 .langSwitch{display:flex;align-items:center;gap:7px;margin-left:18px;white-space:nowrap;font-size:13px;font-weight:700}.langSwitch a{color:#777;text-decoration:none}.langSwitch a.current,.langSwitch a:hover{color:#416da7}.langSwitch span{color:#aaa}
-@media(min-width:801px){.top .navLinks{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:nowrap!important;gap:20px;width:auto;flex:1;min-width:0;margin-left:50px}.top .navLinks>a{white-space:nowrap}.top .langSwitch{margin-left:12px;flex-shrink:0}}
+@media(min-width:801px){.top .nav{position:relative}.top .langSwitch{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;display:flex;align-items:center;gap:7px}}
