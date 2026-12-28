@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Products by Manufacturer | ISA Corporation</title>
+<link href="../../style.css?v=5" rel="stylesheet"/>
+<style>
+/* 제조사 상세 페이지 전용: 회사소개/고객센터의 공통 레이아웃을 따릅니다. */
+.manufacturerDetailPage{background:#fff}
+.manufacturerDetailPage .productLayout{background:#fff}
+.manufacturerDetailPage .makerSide{margin-top:0}
+.manufacturerDetailPage .makerSideList a.is-active{background:#f0f5fb;color:#386da9;font-weight:750;border-left:4px solid #527db9;padding-left:16px}
+.manufacturerContent{min-width:0}
+.manufacturerContact{background:#f8fafd;border:1px solid #e0e7f0;border-radius:6px;padding:20px 24px;margin:0 0 32px}
+.manufacturerContact h2{font-size:19px;margin:0 0 9px;color:#24364f}
+.manufacturerContact p{font-size:14px;color:#6b7684;margin:0;line-height:1.7}
+.manufacturerProductsHead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.manufacturerProductsHead h2{font-size:23px;margin:0;color:#17243a}
+.manufacturerProductsHead .count{color:#607084;font-size:15px;font-weight:600}
+.manufacturerProductSearch{width:min(100%,310px);box-sizing:border-box;padding:12px 14px;border:1px solid #d7dfe7;border-radius:5px;font:inherit;background:#fff}
+.manufacturerTableWrap{overflow-x:auto;border-top:2px solid #334761}
+.manufacturerTable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:740px;color:#263349;font-size:16px}
+.manufacturerTable thead{background:#f7f9fc}
+.manufacturerTable th{padding:17px 11px;text-align:left;border-bottom:1px solid #d7dfe7;font-size:16px;font-weight:700;color:#283d58}
+.manufacturerTable td{padding:19px 11px;border-bottom:1px solid #e5e9ee;line-height:1.6;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.manufacturerTable tbody tr:hover{background:#fafcff}
+.manufacturerTable th:nth-child(1){width:22%}.manufacturerTable th:nth-child(2){width:19%}.manufacturerTable th:nth-child(3){width:16%}.manufacturerTable th:nth-child(4){width:21%}.manufacturerTable th:nth-child(5){width:22%}
+.manufacturerTable .productName{font-weight:700;color:#283f67}
+.manufacturerPager{display:flex;justify-content:center;align-items:center;gap:13px;padding:23px 0}
+.manufacturerPager button{border:1px solid #d6dce5;background:#fff;border-radius:5px;padding:9px 16px;font:inherit;cursor:pointer}
+.manufacturerPager button:disabled{opacity:.4;cursor:default}
+.manufacturerPager span{font-size:14px;color:#5d6878}
+.manufacturerEmpty{padding:25px 10px;color:#6b7684;text-align:center}
+@media(max-width:800px){.manufacturerContact{padding:17px}.manufacturerProductsHead h2{font-size:20px}.manufacturerProductSearch{width:100%}}
+</style>
+<style>
+.manufacturerContactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.manufacturerContactCard {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.manufacturerContactCard h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  color: #111;
+}
+
+.manufacturerContactCard p {
+  font-size: 17px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .manufacturerContactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<link href="../english.css" rel="stylesheet"/></head>
+<body class="productPage manufacturerDetailPage">
+<header class="top"><div class="wrap nav"><a class="brand" href="../index.html"><img alt="ISA Corporation logo" class="site-logo" src="../../images/ISA Logo.png"/></a><button aria-label="Open menu" class="menu" onclick="toggleMenu()">☰</button><nav class="navLinks"><a href="../index.html">HOME</a><a href="../company/index.html">About Us</a><a class="active" href="../product/index.html">Products</a><a href="../customer/index.html">Contact Us</a></nav></div><div class="megaMenu"><div class="wrap megaMenuInner"><div class="megaMenuColumn"><a class="megaMenuTitle" href="../company/index.html">About Us</a><a href="../company/ceo.html">CEO Message</a><a href="../company/history.html">History</a><a href="../company/organization.html">Organization</a><a href="../company/location.html">Locations</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../product/index.html">Products</a><a href="../product/index.html">Products by Category</a><a href="index.html">Products by Manufacturer</a></div><div class="megaMenuColumn"><a class="megaMenuTitle" href="../customer/index.html">Contact Us</a><a href="../customer/index.html">Online Inquiry</a></div></div></div></header>
+<main><div class="productBanner"></div><div class="productLayout"><aside class="productSidebarStack"><div class="productSide"><div class="productSideTitle">Products</div><nav aria-label="제품소개 하위 메뉴"><a href="../product/index.html">Products by Category</a><a class="active" href="index.html">Products by Manufacturer</a></nav></div><div class="makerSide"><div class="makerSideTitle">Manufacturers</div><div class="makerSideList" id="makerSideList"></div></div></aside><div class="productMain manufacturerContent"><div class="productHeading"><h1 id="manufacturerTitle">Products by Manufacturer</h1><div class="breadcrumb">Home &gt; Products &gt; <a href="index.html" style="color:inherit;text-decoration:none">Products by Manufacturer</a> &gt; <span id="crumbMaker">Manufacturers</span></div></div><section class="manufacturerContact"><h2>Contact Information</h2><p>Contact details will be added after confirmation. Please use <a href="../customer/index.html">Contact Us</a>for inquiries.</p></section><div class="manufacturerProductsHead"><div><h2>Products <span class="count" id="productTotal"></span></h2></div><input aria-label="제조사 제품 검색" class="manufacturerProductSearch" id="manufacturerSearch" placeholder="Search products, chemicals, fields or applications" type="search"/></div><div class="manufacturerTableWrap"><table class="manufacturerTable"><thead><tr><th>Product Name</th><th>Chemical Name</th><th>Field</th><th>Application</th><th>Description (Korean Original)</th></tr></thead><tbody id="manufacturerProductRows"></tbody></table></div><div class="manufacturerPager"><button id="manufacturerPrev" type="button">Previous</button><span id="manufacturerPageInfo"></span><button id="manufacturerNext" type="button">Next</button></div><p class="manufacturerEmpty" hidden="" id="manufacturerNotice"></p></div></div></main>
+<footer class="footer"><div class="wrap footer-inner"><img alt="ISA Corporation logo" class="footer-logo" src="../../images/ISA-footer-Logo.png"/><div class="footer-info"><p><strong>ISA Corporation</strong>  | CEO: Seungmin Cha | Address: 8F, I.S.A Building, 51, Apgujeong-ro 30-gil, Gangnam-gu, Seoul, Republic of Korea</p><p>TEL : 02-540-2000 | FAX : 02-3447-5800 | E-mail : webmaster@isaco.co.kr</p><p class="copyright">Copyright © 2020 ISA CO., LTD. All Rights Reserved.</p></div></div></footer>
+<script src="../../data.js"></script>
+<script src="../app.js"></script>
+<script src="../../manufacturer-contacts.js"></script>
+<script src="detail.js"></script>
+<script src="../../lang-switch.js"></script></body></html>
