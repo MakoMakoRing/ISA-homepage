@@ -1,6 +1,5 @@
 // 분류별 제품 페이지 전용 기능 (제조사별 제품 페이지는 영향 없음)
 // app.js / data.js / major.js / manufacturer-contacts.js 로드 후 실행됩니다.
-let sub = '';
 let page = 1;
 let list = [];
 const categories = Object.keys(CATS);
@@ -10,20 +9,17 @@ let activeDetailId = null;
 
 function initProduct() {
   const categorySelect = $('#category');
-  const makerSelect = $('#maker');
   categorySelect.innerHTML = '<option value="">All Categories</option>' +
     categories.map(x => `<option value="${esc(x)}">${esc(enText(x))}</option>`).join('');
-  makerSelect.innerHTML = '<option value="">All Manufacturers</option>' +
-    MAKERS.map(x => `<option value="${esc(x)}">${esc(enText(x))}</option>`).join('');
 
   const sidebar = $('#categorySideList');
   sidebar.innerHTML = `<button type="button" class="categorySideButton" data-category="" onclick="chooseCategory('')">All Products <span>${DATA.length.toLocaleString('ko-KR')} products</span></button>` +
     categories.map((name,i) => `<button type="button" class="categorySideButton" data-category="${esc(name)}" onclick="chooseCategory(categories[${i}])">${esc(enText(name))}<span>${DATA.filter(x => x.category === name).length.toLocaleString('ko-KR')} products</span></button>`).join('');
 
-  if (u.has('maker') && MAKERS.includes(u.get('maker'))) makerSelect.value = u.get('maker');
   if (u.has('category') && categories.includes(u.get('category'))) categorySelect.value = u.get('category');
   if (u.has('q')) $('#q').value = u.get('q');
   renderSubs();
+  if(u.has('subcategory') && currentSubs.includes(u.get('subcategory'))) $('#subcategory').value = u.get('subcategory');
   filter();
 }
 
@@ -31,8 +27,10 @@ function renderSubs() {
   const selectedCategory = $('#category').value;
   const options = selectedCategory ? (CATS[selectedCategory] || []) : [...new Set(Object.values(CATS).flat())];
   window.currentSubs = options;
-  $('#subFilters').innerHTML = `<button type="button" class="chip ${sub ? '' : 'active'}" onclick="selectSub('')">All</button>` +
-    options.map((name,i) => `<button type="button" class="chip ${sub === name ? 'active' : ''}" onclick="selectSub(currentSubs[${i}])">${esc(enText(name))}</button>`).join('');
+  const select = $('#subcategory');
+  const previous = select.value;
+  select.innerHTML = '<option value="">All Subcategories</option>' + options.map(name => `<option value="${esc(name)}">${esc(enText(name))}</option>`).join('');
+  select.value = options.includes(previous) ? previous : '';
   document.querySelectorAll('.categorySideButton').forEach(button => {
     const isActive = button.dataset.category === selectedCategory;
     button.classList.toggle('active', isActive);
@@ -40,21 +38,19 @@ function renderSubs() {
     else button.removeAttribute('aria-current');
   });
 }
-
 function chooseCategory(value) {
   $('#category').value = value;
   onCategory();
   const searchPanel = document.querySelector('.categoryFilterPanel');
   if (searchPanel) searchPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-function onCategory() { sub = ''; renderSubs(); filter(); }
-function selectSub(value) { sub = value; renderSubs(); filter(); }
+function onCategory() { $('#subcategory').value = ''; renderSubs(); filter(); }
+function onSubcategory() { filter(); }
 function filter() { page = 1; activeDetailId = null; render(); }
 function resetFilter() {
   $('#q').value = '';
   $('#category').value = '';
-  $('#maker').value = '';
-  sub = '';
+  $('#subcategory').value = '';
   renderSubs();
   filter();
 }
@@ -142,11 +138,11 @@ function showInlineDetail(id) {
 function render() {
   const query = $('#q').value.trim().toLocaleLowerCase();
   const cat = $('#category').value;
-  const maker = $('#maker').value;
+  const sub = $('#subcategory').value;
   list = DATA.filter(product => {
     const subs = Array.isArray(product.sub) ? product.sub : [];
     const haystack = [product.name, product.maker, product.chemical, product.field, product.use, product.description, product.category, ...subs].filter(Boolean).join(' ').toLocaleLowerCase();
-    return (!query || haystack.includes(query)) && (!cat || product.category === cat) && (!maker || product.maker === maker) && (!sub || subs.includes(sub));
+    return (!query || haystack.includes(query)) && (!cat || product.category === cat) && (!sub || subs.includes(sub));
   });
   const maxPage = Math.max(1, Math.ceil(list.length / productPageSize));
   page = Math.min(maxPage, Math.max(1, page));
