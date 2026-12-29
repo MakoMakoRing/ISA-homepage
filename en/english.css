@@ -1,2 +1,5 @@
 /* English-only refinements, shared Korean layout remains unchanged */
 html[lang="en"] .banner h1{letter-spacing:-.045em;font-size:clamp(30px,3.9vw,52px)}html[lang="en"] .banner p{max-width:690px}html[lang="en"] .categoryCard span{font-size:15px}html[lang="en"] .partnerArea h2{letter-spacing:-.025em}html[lang="en"] .englishGraphicNote{color:#697789;font-size:14px;line-height:1.6;margin:16px 0}html[lang="en"] .navLinks>a{white-space:nowrap}html[lang="en"] .companySide a{font-size:15px}html[lang="en"] .megaMenuColumn>a{font-size:14px}html[lang="en"] .productSide a{font-size:15px}
+html[lang="en"] .companyPage::before{background-image:url("../images/en_company.jpg")!important}
+html[lang="en"] .productBanner{background-image:url("../images/en_product.jpg")!important}
+html[lang="en"] .customerBanner{background-image:url("../images/en_customer.jpg")!important}
